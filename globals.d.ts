@@ -227,12 +227,6 @@ declare function renderPrePixel(callback: (ctx: CanvasRenderingContext2D) => voi
 
 declare function dependOn(modName: string, callback: () => void, forceLoad?: boolean): void
 declare function clearLog(): void
-declare function doDefaults(pixel: Pixel): void
-declare function doBurning(pixel: Pixel): void
-declare function doHeat(pixel: Pixel): void
-declare function doElectricity(pixel: Pixel, step: number): void
-declare function doStaining(pixel: Pixel): void
-declare function doAirDensity(pixel: Pixel): void
 declare function pixelColorPick(pixel: Pixel, customColor?: null | string | string[]): string
 declare function tryCreate(element: string | string[], x: number, y: number, replace?: boolean): void
 declare function tryDelete(x: number, y: number): object | null
@@ -245,22 +239,13 @@ declare function drawDefault(ctx: CanvasRenderingContext2D, pixel: Pixel): void
 declare function shuffleArray(array: unknown[]): void
 declare function pixelTempCheck(pixel: Pixel): void
 declare function getNeighbors(pixel: Pixel): Pixel[]
-declare function circleCoords(x: number, y: number, radius: number): { x: number, y: number }[]
 declare function addElement(key: string, obj: GameElement): void
 declare function addCanvasLayer(name: string): void
 declare function drawPlus(ctx: CanvasRenderingContext2D, color: string, x: number, y: number, scale?: number, opacity?: number): void
 declare function drawSquare(ctx: CanvasRenderingContext2D, color: string, x: number, y: number, scale?: number, opacity?: number): void
 declare function focusGame(): void
 declare function onAddElement(callback: () => void): void
-declare function outOfSight(x: number, y: number): boolean
-declare function onBorder(x: number, y: number): boolean
-declare function onBorderX(x: number): boolean
-declare function onBorderY(y: number): boolean
 declare function pixelTick(pixel: Pixel, custom?: unknown): void
-declare function reactPixels(pixel1: Pixel, pixel2: Pixel): void
-declare function rectCoords(x1: number, y1: number, x2: number, y2: number): object[]
-declare function resetPrompt(confitmed?: boolean): void
-declare function resetInterval(newtps?: number): void
 declare function stainPixel(newPixel: Pixel, color: string | string[], intensity?: number): void
 declare function setTPS(newtps: number): void
 declare function selectElement(element: string): void
@@ -274,7 +259,59 @@ declare function canvasCoord(n: number): number
 declare function saveToFile(): void
 declare function confirmSave(): void
 declare function saveSettings(): void
+
+declare function doDefaults(pixel: Pixel): void
+declare function doBurning(pixel: Pixel): void
+declare function doHeat(pixel: Pixel): void
+declare function doElectricity(pixel: Pixel, step: number): void
+declare function doStaining(pixel: Pixel): void
+declare function doAirDensity(pixel: Pixel): void
+
+declare function reactPixels(pixel1: Pixel, pixel2: Pixel): void
+declare function resetPrompt(confitmed?: boolean): void
+declare function resetInterval(newtps?: number): void
+
+/**
+ * Returns the pixel coordinates that a line would go through
+ *
+ * @param x1 Start X coordinate
+ * @param y1 Start Y coordinate
+ * @param x2 End X coordinate
+ * @param y2 End Y coordinate
+ * 
+ * @param width Line thickness
+ *
+ * @returns The coordinates as a list of `[x, y]` pairs
+ */
 declare function lineCoords(x1: number, y1: number, x2: number, y2: number, width?: number): [number, number][]
+
+/**
+ * Returns the pixel coordinates a circle of pixels would cover
+ *
+ * @param x The centre X coordinate
+ * @param y The centre Y coordinate
+ * @param radius The circle radius
+ *
+ * @returns The coordinates as a list of `{ x, y }` pairs
+ */
+declare function circleCoords(x: number, y: number, radius: number): { x: number, y: number }[]
+
+/**
+ * Returns the pixel coordinates a rect of pixels would cover
+ *
+ * @param x1 Top-left X coordinate
+ * @param y1 Top-left Y coordinate
+ * @param x2 Bottom-right X coordinate
+ * @param y2 Bottom-right Y coordinate
+ *
+ * @returns The coordinates as a list of `{ x, y }` pairs
+ */
+declare function rectCoords(x1: number, y1: number, x2: number, y2: number): { x: number, y: number }[]
+
+declare function outOfSight(x: number, y: number): boolean
+declare function onBorder(x: number, y: number): boolean
+declare function onBorderX(x: number): boolean
+declare function onBorderY(y: number): boolean
 
 declare let editingPixels: unknown[]
 declare let mouseIsDown: boolean
