@@ -895,13 +895,11 @@ type RawDataSave = {
     codes: Record<string, never>,
     /** The save's pixelmap */
     pixelMap: (SavedElement | 0)[][],
-    /** Information about grouping */
-    relations: {
-        _id: number,
-        [item: number]: {lastMove: number}
-    }
+    /** The set of relations in the save */
+    relations: RelationTable
 }
 
+/** A save with a compressed pixelmap */
 type NormalSave = {
     /** Metadata about the save */
     meta: SaveMetadata,
@@ -909,13 +907,10 @@ type NormalSave = {
     saveConfig: SaveConfig,
     /** The codes used with the save */
     codes: Record<string, string>,
-    /** The save's pixelmap */
+    /** The save's compressed pixelmap */
     pixelMap: string
-    /** Information about grouping */
-    relations: {
-        _id: number,
-        [item: number]: {lastMove: number}
-    }
+    /** The set of relations in the save */
+    relations: RelationTable
 }
 
 /**
