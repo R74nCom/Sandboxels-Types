@@ -615,7 +615,7 @@ declare let ctx: CanvasRenderingContext2D | null
 
 declare let tps: number
 /** Whether the html file was openned locally */
-declare let isLocalFile: boolead
+declare let isLocalFile: boolean
 
 declare let view: number
 
